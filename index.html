@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كويز الدرس الأول – الصليب خطة أزلية 🌟</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sky: #4fc3f7;
+      --sky-dark: #0288d1;
+      --green: #81c784;
+      --green-dark: #388e3c;
+      --yellow: #fff176;
+      --yellow-dark: #f9a825;
+      --orange: #ffb74d;
+      --pink: #f48fb1;
+      --purple: #ce93d8;
+      --white: #ffffff;
+      --bg: #e8f5e9;
+      --card-bg: #ffffff;
+      --correct: #43a047;
+      --wrong: #e53935;
+      --text-dark: #1a237e;
+      --text-mid: #37474f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 50%, #fff9c4 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    /* ===== Floating decorations ===== */
+    .deco {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatBob 6s ease-in-out infinite;
+    }
+    .deco svg { opacity: 0.18; }
+    .deco:nth-child(1) { top: 5%; left: 3%; animation-delay: 0s; }
+    .deco:nth-child(2) { top: 15%; right: 4%; animation-delay: 1.5s; }
+    .deco:nth-child(3) { bottom: 10%; left: 6%; animation-delay: 3s; }
+    .deco:nth-child(4) { bottom: 20%; right: 5%; animation-delay: 4.5s; }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+
+    /* ===== Wrapper ===== */
+    .wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 780px;
+    }
+
+    /* ===== Screens ===== */
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    /* ===== Header Banner ===== */
+    .banner {
+      background: linear-gradient(135deg, var(--sky-dark), #1565c0);
+      border-radius: 28px 28px 0 0;
+      padding: 28px 24px 20px;
+      text-align: center;
+      box-shadow: 0 6px 24px rgba(2,136,209,0.25);
+    }
+    .banner .lesson-tag {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--text-dark);
+      font-size: 15px;
+      font-weight: 700;
+      padding: 6px 20px;
+      border-radius: 30px;
+      margin-bottom: 10px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%,100%{ transform:scale(1); }
+      50%{ transform:scale(1.06); }
+    }
+    .banner h1 {
+      font-size: clamp(22px, 5vw, 36px);
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      line-height: 1.3;
+    }
+    .banner .subtitle {
+      font-size: 16px;
+      color: #b3e5fc;
+      margin-top: 6px;
+    }
+
+    /* ===== Card ===== */
+    .card {
+      background: var(--card-bg);
+      border-radius: 0 0 28px 28px;
+      padding: 36px 32px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
+    }
+
+    /* ===== Welcome Screen ===== */
+    .welcome-icon {
+      font-size: 72px;
+      text-align: center;
+      margin-bottom: 10px;
+      animation: bounceIn 0.8s ease;
+    }
+    @keyframes bounceIn {
+      0%{ transform:scale(0); opacity:0; }
+      60%{ transform:scale(1.15); opacity:1; }
+      100%{ transform:scale(1); }
+    }
+    .welcome-title {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--text-dark);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+    .welcome-desc {
+      font-size: 17px;
+      color: var(--text-mid);
+      text-align: center;
+      margin-bottom: 28px;
+      line-height: 1.7;
+    }
+    .info-box {
+      background: linear-gradient(135deg, #e3f2fd, #e8f5e9);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 28px;
+      border-right: 5px solid var(--sky-dark);
+    }
+    .info-box p {
+      font-size: 15px;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .info-box p:last-child { margin-bottom: 0; }
+
+    /* ===== Input ===== */
+    .input-group { margin-bottom: 24px; }
+    .input-group label {
+      display: block;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+    .input-group input {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 18px;
+      font-family: 'Cairo', sans-serif;
+      border: 3px solid #b3e5fc;
+      border-radius: 14px;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      background: #f9fdff;
+      color: var(--text-dark);
+      text-align: right;
+    }
+    .input-group input:focus {
+      border-color: var(--sky-dark);
+      box-shadow: 0 0 0 4px rgba(4,136,209,0.15);
+    }
+
+    /* ===== Buttons ===== */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      font-size: 20px;
+      font-weight: 900;
+      font-family: 'Cairo', sans-serif;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--sky-dark), #1565c0);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(2,136,209,0.4);
+    }
+    .btn-primary:hover { box-shadow: 0 8px 28px rgba(2,136,209,0.55); transform: translateY(-2px); }
+    .btn-primary:disabled {
+      background: #b0bec5;
+      box-shadow: none;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #43a047, #2e7d32);
+      color: #fff;
+      box-shadow: 0 6px 20px rgba(67,160,71,0.4);
+    }
+    .btn-success:hover { box-shadow: 0 8px 28px rgba(67,160,71,0.55); transform: translateY(-2px); }
+
+    .btn-outline {
+      background: transparent;
+      border: 3px solid var(--sky-dark);
+      color: var(--sky-dark);
+      font-size: 17px;
+    }
+    .btn-outline:hover { background: var(--sky-dark); color: #fff; }
+
+    /* ===== Quiz Screen ===== */
+    .progress-bar-wrap {
+      background: #e0e0e0;
+      border-radius: 30px;
+      height: 12px;
+      margin-bottom: 6px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 30px;
+      background: linear-gradient(90deg, var(--sky), var(--green));
+      transition: width 0.5s ease;
+    }
+    .progress-text {
+      font-size: 14px;
+      color: #78909c;
+      text-align: left;
+      margin-bottom: 20px;
+    }
+    .score-live {
+      float: right;
+      font-weight: 700;
+      color: var(--green-dark);
+    }
+
+    .question-type-badge {
+      display: inline-block;
+      padding: 5px 16px;
+      border-radius: 30px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .badge-tf { background: #fff3e0; color: #e65100; }
+    .badge-mc { background: #e3f2fd; color: #0277bd; }
+
+    .question-num {
+      font-size: 14px;
+      color: #90a4ae;
+      margin-bottom: 8px;
+    }
+    .question-text {
+      font-size: clamp(18px, 3.5vw, 22px);
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    /* ===== Answer Options ===== */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .option-btn {
+      width: 100%;
+      padding: 16px 20px;
+      font-size: 17px;
+      font-weight: 600;
+      font-family: 'Cairo', sans-serif;
+      text-align: right;
+      background: #f5f9ff;
+      border: 2.5px solid #b3c6e7;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: #e3f2fd;
+      border-color: var(--sky-dark);
+      transform: translateX(-4px);
+    }
+    .option-btn .opt-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      font-weight: 900;
+      color: #546e7a;
+      transition: all 0.2s;
+    }
+    .option-btn:hover:not(:disabled) .opt-icon {
+      background: var(--sky-dark);
+      color: #fff;
+    }
+
+    /* True/False buttons */
+    .tf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .tf-btn {
+      padding: 20px 10px;
+      font-size: 22px;
+      font-weight: 900;
+      font-family: 'Cairo', sans-serif;
+      border: 3px solid transparent;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .tf-btn.true-btn {
+      background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+      border-color: #81c784;
+      color: #2e7d32;
+    }
+    .tf-btn.false-btn {
+      background: linear-gradient(135deg, #fce4ec, #f8bbd0);
+      border-color: #f48fb1;
+      color: #880e4f;
+    }
+    .tf-btn:hover:not(:disabled) { transform: scale(1.04); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+    .tf-btn .tf-emoji { font-size: 36px; }
+    .tf-btn .tf-label { font-size: 20px; }
+
+    /* Answer feedback */
+    .option-btn.correct, .tf-btn.correct {
+      background: linear-gradient(135deg, #e8f5e9, #a5d6a7) !important;
+      border-color: var(--correct) !important;
+      color: var(--correct) !important;
+      animation: correctPop 0.4s ease;
+    }
+    .option-btn.wrong, .tf-btn.wrong {
+      background: linear-gradient(135deg, #ffebee, #ef9a9a) !important;
+      border-color: var(--wrong) !important;
+      color: var(--wrong) !important;
+      animation: shake 0.4s ease;
+    }
+    .option-btn.reveal-correct {
+      background: linear-gradient(135deg, #e8f5e9, #a5d6a7) !important;
+      border-color: var(--correct) !important;
+      color: var(--correct) !important;
+    }
+    @keyframes correctPop {
+      0%{ transform:scale(1); }
+      40%{ transform:scale(1.06); }
+      100%{ transform:scale(1); }
+    }
+    @keyframes shake {
+      0%,100%{ transform:translateX(0); }
+      25%{ transform:translateX(-8px); }
+      75%{ transform:translateX(8px); }
+    }
+
+    .feedback-msg {
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      animation: fadeSlideIn 0.3s ease;
+    }
+    @keyframes fadeSlideIn {
+      from { opacity:0; transform:translateY(10px); }
+      to { opacity:1; transform:translateY(0); }
+    }
+    .feedback-correct { background: #e8f5e9; color: #2e7d32; border: 2px solid #81c784; }
+    .feedback-wrong { background: #ffebee; color: #c62828; border: 2px solid #ef9a9a; }
+
+    .next-btn-wrap { margin-top: 20px; }
+
+    /* ===== Result Screen ===== */
+    .result-screen { text-align: center; }
+    .result-emoji { font-size: 80px; animation: bounceIn 0.8s ease; }
+
+    .result-circle {
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      margin: 20px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      animation: popIn 0.6s cubic-bezier(.175,.885,.32,1.275);
+    }
+    @keyframes popIn {
+      0%{ transform:scale(0) rotate(-180deg); opacity:0; }
+      100%{ transform:scale(1) rotate(0deg); opacity:1; }
+    }
+    .result-circle .score-num { font-size: 42px; line-height: 1; }
+    .result-circle .score-denom { font-size: 20px; opacity: 0.85; }
+
+    .result-excellent { background: linear-gradient(135deg, #fff176, #ffca28); color: #e65100; box-shadow: 0 8px 30px rgba(255,193,7,0.45); }
+    .result-good { background: linear-gradient(135deg, #a5d6a7, #4caf50); color: #1b5e20; box-shadow: 0 8px 30px rgba(76,175,80,0.4); }
+    .result-ok { background: linear-gradient(135deg, #90caf9, #42a5f5); color: #0d47a1; box-shadow: 0 8px 30px rgba(66,165,245,0.4); }
+    .result-low { background: linear-gradient(135deg, #ffcc80, #ff7043); color: #bf360c; box-shadow: 0 8px 30px rgba(255,112,67,0.4); }
+
+    .result-name { font-size: 24px; font-weight: 900; color: var(--text-dark); margin-bottom: 6px; }
+    .result-msg { font-size: 19px; color: var(--text-mid); margin-bottom: 8px; line-height: 1.6; }
+    .percent-text { font-size: 28px; font-weight: 900; margin-bottom: 20px; }
+
+    .status-badge {
+      display: inline-block;
+      padding: 10px 26px;
+      border-radius: 30px;
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 24px;
+    }
+    .status-excellent { background: #fff176; color: #e65100; }
+    .status-good { background: #c8e6c9; color: #1b5e20; }
+    .status-ok { background: #bbdefb; color: #0d47a1; }
+    .status-low { background: #ffe0b2; color: #bf360c; }
+
+    .submit-status {
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 17px;
+      font-weight: 700;
+      margin-top: 16px;
+      animation: fadeSlideIn 0.4s ease;
+    }
+    .submit-ok { background: #e8f5e9; color: #2e7d32; border: 2px solid #81c784; }
+    .submit-err { background: #ffebee; color: #c62828; border: 2px solid #ef9a9a; }
+    .submit-loading { background: #e3f2fd; color: #0277bd; border: 2px solid #64b5f6; }
+
+    /* ===== Confetti Canvas ===== */
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+
+    /* ===== Stars animation ===== */
+    .star-burst {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      pointer-events: none;
+      z-index: 998;
+    }
+    .star {
+      position: absolute;
+      font-size: 28px;
+      animation: starFly 1.2s ease-out forwards;
+      opacity: 0;
+    }
+    @keyframes starFly {
+      0%{ opacity:1; transform:translate(0,0) scale(1); }
+      100%{ opacity:0; transform:translate(var(--tx), var(--ty)) scale(0.3); }
+    }
+
+    /* ===== Q slide animation ===== */
+    .q-card {
+      animation: qSlideIn 0.4s cubic-bezier(.175,.885,.32,1.275);
+    }
+    @keyframes qSlideIn {
+      from{ opacity:0; transform:translateX(40px) scale(0.97); }
+      to{ opacity:1; transform:translateX(0) scale(1); }
+    }
+
+    /* ===== Divider ===== */
+    .divider {
+      height: 3px;
+      background: linear-gradient(90deg, var(--sky), var(--green), var(--yellow));
+      border-radius: 10px;
+      margin: 24px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 500px) {
+      .card { padding: 24px 18px; }
+      .banner { padding: 22px 16px 16px; }
+      .tf-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Floating decorations -->
+<div class="deco">
+  <svg width="80" height="80" viewBox="0 0 80 80"><polygon points="40,5 50,30 77,30 55,50 63,77 40,60 17,77 25,50 3,30 30,30" fill="#FFD700"/></svg>
+</div>
+<div class="deco">
+  <svg width="70" height="70" viewBox="0 0 70 70"><circle cx="35" cy="35" r="30" fill="#4FC3F7"/></svg>
+</div>
+<div class="deco">
+  <svg width="90" height="90" viewBox="0 0 90 90"><polygon points="45,5 55,35 90,35 62,55 72,88 45,68 18,88 28,55 0,35 35,35" fill="#81C784"/></svg>
+</div>
+<div class="deco">
+  <svg width="60" height="60" viewBox="0 0 60 60"><rect x="10" y="10" width="40" height="40" rx="12" fill="#F48FB1"/></svg>
+</div>
+
+<canvas id="confetti-canvas"></canvas>
+<div id="star-burst" class="star-burst"></div>
+
+<div class="wrapper">
+
+  <!-- ============ WELCOME SCREEN ============ -->
+  <div id="screen-welcome" class="screen active">
+    <div class="banner">
+      <div class="lesson-tag">🌟 مهرجان الكرازة المرقسية 2026</div>
+      <h1>الصليب خطة أزلية</h1>
+      <p class="subtitle">الدرس الأول – ثالثة ورابعة ابتدائي</p>
+    </div>
+    <div class="card">
+      <div class="welcome-icon">✝️</div>
+      <div class="welcome-title">أهلاً وسهلاً يا بطل! 🎉</div>
+      <div class="welcome-desc">
+        جاهز تثبت إنك فاهم الدرس الأول كويس؟<br>
+        اكتب اسمك واضغط ابدأ وهنلعب سوا! 🚀
+      </div>
+
+      <div class="info-box">
+        <p>✅ <strong>عدد الأسئلة:</strong> 20 سؤال متنوع</p>
+        <p>🔷 <strong>أنواع الأسئلة:</strong> صح وغلط + اختيار من 3</p>
+        <p>⭐ <strong>الدرجة الكاملة:</strong> 20 من 20</p>
+        <p>💡 <strong>التغذية الراجعة:</strong> فورية بعد كل إجابة</p>
+      </div>
+
+      <div class="input-group">
+        <label for="student-name">✏️ اكتب اسمك الكامل هنا:</label>
+        <input
+          type="text"
+          id="student-name"
+          placeholder="اسمك الكامل..."
+          autocomplete="off"
+        />
+      </div>
+
+      <button class="btn btn-primary" id="start-btn" onclick="startQuiz()" disabled>
+        🚀 ابدأ الكويز!
+      </button>
+    </div>
+  </div>
+
+  <!-- ============ QUIZ SCREEN ============ -->
+  <div id="screen-quiz" class="screen">
+    <div class="banner">
+      <div class="lesson-tag">🏆 الدرس الأول</div>
+      <h1>الصليب خطة أزلية ✝️</h1>
+    </div>
+    <div class="card">
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+      <div class="progress-text">
+        <span class="score-live" id="score-live">⭐ النتيجة: 0</span>
+        سؤال <span id="q-current">1</span> من <span id="q-total">20</span>
+      </div>
+
+      <div id="question-container" class="q-card"></div>
+    </div>
+  </div>
+
+  <!-- ============ RESULT SCREEN ============ -->
+  <div id="screen-result" class="screen">
+    <div class="banner">
+      <div class="lesson-tag">🎊 النتيجة النهائية</div>
+      <h1>الصليب خطة أزلية ✝️</h1>
+    </div>
+    <div class="card result-screen">
+      <div class="result-emoji" id="result-emoji">🎉</div>
+      <div class="result-name" id="result-name"></div>
+      <div class="result-circle" id="result-circle">
+        <div class="score-num" id="score-num"></div>
+        <div class="score-denom" id="score-denom"></div>
+      </div>
+      <div class="percent-text" id="percent-text"></div>
+      <div class="status-badge" id="status-badge"></div>
+      <div class="result-msg" id="result-msg"></div>
+
+      <div class="divider"></div>
+
+      <button class="btn btn-success" id="submit-btn" onclick="submitResult()">
+        📤 سجّل نتيجتي!
+      </button>
+      <div id="submit-status"></div>
+
+      <div style="margin-top:16px">
+        <button class="btn btn-outline" onclick="restartQuiz()">🔄 العب تاني</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ===========================
+// DATA - 20 Questions
+// ===========================
+const LESSON_NAME = "الدرس الأول: الصليب خطة أزلية";
+
+const questions = [
+  // ---- True / False ----
+  {
+    type: "tf",
+    q: "الله خلق الإنسان على صورته وشبهه ونفخ فيه نسمة حياة.",
+    answer: true
+  },
+  {
+    type: "tf",
+    q: "الله نهى آدم وحواء عن الأكل من كل أشجار الجنة بدون استثناء.",
+    answer: false,
+    explanation: "الله نهاهم فقط عن شجرة معرفة الخير والشر، وسمح لهم بالأكل من كل الأشجار الأخرى."
+  },
+  {
+    type: "tf",
+    q: "آدم وحواء أطاعوا الله ولم يأكلوا من الشجرة المنهي عنها.",
+    answer: false,
+    explanation: "آدم وحواء عصوا الله وأكلوا من الشجرة المنهي عنها فسقطوا في الخطية."
+  },
+  {
+    type: "tf",
+    q: "بسبب خطيئة آدم دخلت الخطية والموت إلى العالم ووصلت إلى جميع الناس.",
+    answer: true
+  },
+  {
+    type: "tf",
+    q: "أجرة الخطية هي الحياة الأبدية.",
+    answer: false,
+    explanation: "أجرة الخطية هي الموت كما يقول سفر رومية 6: 23."
+  },
+  {
+    type: "tf",
+    q: "بنو إسرائيل في البرية كانوا شاكرين على الدوام ولم يتذمروا على ربنا وموسى.",
+    answer: false,
+    explanation: "بنو إسرائيل تذمروا مرات كثيرة على ربنا وعلى موسى رغم رعاية الله لهم."
+  },
+  {
+    type: "tf",
+    q: "الله أرسل المن والسلوى من السماء لإطعام بني إسرائيل في البرية.",
+    answer: true
+  },
+  {
+    type: "tf",
+    q: "المن لونه أبيض وطعمه مثل رقاق بعسل أو قطاف بالزيت.",
+    answer: true
+  },
+  {
+    type: "tf",
+    q: "السلوى عبارة عن طيور السمان التي تتهاجر إلى مصر.",
+    answer: true
+  },
+  {
+    type: "tf",
+    q: "كل من نظر إلى الحية النحاسية المرفوعة على الراية شُفي من لدغة الحية.",
+    answer: true
+  },
+
+  // ---- Multiple Choice ----
+  {
+    type: "mc",
+    q: "من أي سفر نقرأ أن الله خلق الإنسان ذكرًا وأنثى على صورته؟",
+    options: ["سفر الخروج", "سفر التكوين", "سفر الأمثال"],
+    answer: 1
+  },
+  {
+    type: "mc",
+    q: "ما هو عدد أوجه الشبه بين الصليب والحية النحاسية المذكورة في الدرس؟",
+    options: ["اثنان فقط", "ثلاثة", "أربعة"],
+    answer: 2
+  },
+  {
+    type: "mc",
+    q: "ما الذي أمر الله موسى أن يصنعه لينقذ بني إسرائيل من الحيات؟",
+    options: ["سيفاً من ذهب", "حية من نحاس", "درعاً من حديد"],
+    answer: 1
+  },
+  {
+    type: "mc",
+    q: "من أي سفر نقرأ قصة الحية النحاسية؟",
+    options: ["سفر التثنية", "سفر الخروج", "سفر العدد"],
+    answer: 2
+  },
+  {
+    type: "mc",
+    q: "ما هو سبب إرسال الله الحيات المحرقة على بني إسرائيل؟",
+    options: ["لأنهم تركوا خيامهم", "لأنهم تذمروا على الله وعلى موسى", "لأنهم سرقوا من الجيران"],
+    answer: 1
+  },
+  {
+    type: "mc",
+    q: "ما هو الوجه الأول من أوجه الشبه بين الصليب والحية النحاسية؟",
+    options: ["الاثنان كانا في الماء", "الاثنان كانا مرفوعَين في مكان عالٍ من الأرض", "الاثنان كانا في الأرض"],
+    answer: 1
+  },
+  {
+    type: "mc",
+    q: "من أي رسالة نقرأ الآية: «وَأَمَّا مِنْ جِهَتِي فَحَاشَا لِي أَنْ أَفْتَخِرَ إِلَّا بِصَلِيبِ رَبِّنَا يَسُوعَ الْمَسِيحِ»؟",
+    options: ["رسالة رومية", "رسالة غلاطية", "إنجيل يوحنا"],
+    answer: 1
+  },
+  {
+    type: "mc",
+    q: "ما الذي يشبه الحية النحاسية في عدم وجود سم فيها؟",
+    options: ["المسيح أخذ طبيعتنا الإنسانية لكن بدون خطية", "المسيح كان رجلاً بسيطاً", "المسيح لم يكن لديه معجزات"],
+    answer: 0
+  },
+  {
+    type: "mc",
+    q: "ما هي عقوبات الخطية الثلاث التي ذُكرت في الدرس؟",
+    options: [
+      "الجوع، العطش، التعب",
+      "طرد الإنسان من الجنة، فساد الطبيعة، حكم الموت",
+      "المرض، الفقر، الوحدة"
+    ],
+    answer: 1
+  },
+  {
+    type: "mc",
+    q: "ماذا يقول سفر العدد عن الحية النحاسية؟ «فَكَانَ مَتَى لَدَغَتْ إِنْسَانًا وَنَظَرَ إِلَى حَيَّةِ النُّحَاسِ...»",
+    options: ["يموت في الحال", "يُشفى ويحيا", "ينام ثلاثة أيام"],
+    answer: 1
+  }
+];
+
+// ===========================
+// STATE
+// ===========================
+let currentQ = 0;
+let score = 0;
+let studentName = "";
+let answered = false;
+
+// ===========================
+// NAME INPUT VALIDATION
+// ===========================
+document.getElementById("student-name").addEventListener("input", function () {
+  const val = this.value.trim();
+  document.getElementById("start-btn").disabled = val.length < 2;
+});
+document.getElementById("student-name").addEventListener("keydown", function(e){
+  if (e.key === "Enter" && this.value.trim().length >= 2) startQuiz();
+});
+
+// ===========================
+// START QUIZ
+// ===========================
+function startQuiz() {
+  studentName = document.getElementById("student-name").value.trim();
+  if (studentName.length < 2) return;
+
+  document.getElementById("q-total").textContent = questions.length;
+  showScreen("screen-quiz");
+  renderQuestion();
+}
+
+// ===========================
+// RENDER QUESTION
+// ===========================
+function renderQuestion() {
+  const q = questions[currentQ];
+  answered = false;
+
+  const pct = ((currentQ) / questions.length) * 100;
+  document.getElementById("progress-fill").style.width = pct + "%";
+  document.getElementById("q-current").textContent = currentQ + 1;
+  document.getElementById("score-live").textContent = "⭐ النتيجة: " + score;
+
+  const container = document.getElementById("question-container");
+  container.innerHTML = "";
+  container.classList.remove("q-card");
+  void container.offsetWidth; // force reflow
+  container.classList.add("q-card");
+
+  const badge = q.type === "tf"
+    ? `<span class="question-type-badge badge-tf">✔️ صح أم ✖️ غلط</span>`
+    : `<span class="question-type-badge badge-mc">🔵 اختيار من متعدد</span>`;
+
+  let optionsHTML = "";
+  if (q.type === "tf") {
+    optionsHTML = `
+      <div class="tf-grid">
+        <button class="tf-btn true-btn" id="opt-true" onclick="answerTF(true)">
+          <span class="tf-emoji">✅</span>
+          <span class="tf-label">صح</span>
+        </button>
+        <button class="tf-btn false-btn" id="opt-false" onclick="answerTF(false)">
+          <span class="tf-emoji">❌</span>
+          <span class="tf-label">غلط</span>
+        </button>
+      </div>`;
+  } else {
+    const icons = ["أ", "ب", "ج"];
+    optionsHTML = `<div class="options-grid">`;
+    q.options.forEach((opt, idx) => {
+      optionsHTML += `
+        <button class="option-btn" id="opt-${idx}" onclick="answerMC(${idx})">
+          <span class="opt-icon">${icons[idx]}</span>
+          ${opt}
+        </button>`;
+    });
+    optionsHTML += `</div>`;
+  }
+
+  container.innerHTML = `
+    ${badge}
+    <div class="question-num">السؤال ${currentQ + 1} من ${questions.length}</div>
+    <div class="question-text">${q.q}</div>
+    ${optionsHTML}
+    <div id="feedback-msg" style="display:none"></div>
+    <div class="next-btn-wrap" style="display:none" id="next-wrap">
+      <button class="btn btn-primary" onclick="nextQuestion()">
+        ${currentQ + 1 < questions.length ? "التالي ▶" : "🏁 عرض النتيجة"}
+      </button>
+    </div>
+  `;
+}
+
+// ===========================
+// ANSWER TRUE/FALSE
+// ===========================
+function answerTF(selected) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const isCorrect = selected === q.answer;
+
+  const trueBtn = document.getElementById("opt-true");
+  const falseBtn = document.getElementById("opt-false");
+
+  trueBtn.disabled = true;
+  falseBtn.disabled = true;
+
+  if (isCorrect) {
+    score++;
+    const btn = selected ? trueBtn : falseBtn;
+    btn.classList.add("correct");
+    showFeedback(true, null);
+    fireStar();
+  } else {
+    const selectedBtn = selected ? trueBtn : falseBtn;
+    const correctBtn = q.answer ? trueBtn : falseBtn;
+    selectedBtn.classList.add("wrong");
+    correctBtn.classList.add("correct");
+    showFeedback(false, q.explanation || (q.answer ? "الإجابة الصحيحة: صح ✅" : "الإجابة الصحيحة: غلط ❌"));
+  }
+
+  document.getElementById("score-live").textContent = "⭐ النتيجة: " + score;
+  document.getElementById("next-wrap").style.display = "block";
+}
+
+// ===========================
+// ANSWER MULTIPLE CHOICE
+// ===========================
+function answerMC(selectedIdx) {
+  if (answered) return;
+  answered = true;
+  const q = questions[currentQ];
+  const isCorrect = selectedIdx === q.answer;
+
+  for (let i = 0; i < q.options.length; i++) {
+    const btn = document.getElementById("opt-" + i);
+    btn.disabled = true;
+    if (i === q.answer) btn.classList.add("reveal-correct");
+  }
+
+  if (isCorrect) {
+    score++;
+    document.getElementById("opt-" + selectedIdx).classList.remove("reveal-correct");
+    document.getElementById("opt-" + selectedIdx).classList.add("correct");
+    showFeedback(true, null);
+    fireStar();
+  } else {
+    document.getElementById("opt-" + selectedIdx).classList.remove("reveal-correct");
+    document.getElementById("opt-" + selectedIdx).classList.add("wrong");
+    showFeedback(false, "الإجابة الصحيحة: " + q.options[q.answer]);
+  }
+
+  document.getElementById("score-live").textContent = "⭐ النتيجة: " + score;
+  document.getElementById("next-wrap").style.display = "block";
+}
+
+// ===========================
+// SHOW FEEDBACK
+// ===========================
+function showFeedback(correct, explanation) {
+  const box = document.getElementById("feedback-msg");
+  box.style.display = "block";
+  if (correct) {
+    box.className = "feedback-msg feedback-correct";
+    const msgs = ["🌟 رائع جداً! إجابة صحيحة!", "🎉 ممتاز يا بطل!", "✨ أحسنت! كلام صح!", "🏆 شاطر! إجابة صح!"];
+    box.textContent = msgs[Math.floor(Math.random() * msgs.length)];
+  } else {
+    box.className = "feedback-msg feedback-wrong";
+    box.innerHTML = `❌ إجابة خاطئة. ${explanation ? "<br>" + explanation : ""}`;
+  }
+}
+
+// ===========================
+// NEXT QUESTION
+// ===========================
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= questions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+// ===========================
+// SHOW RESULTS
+// ===========================
+function showResults() {
+  showScreen("screen-result");
+
+  document.getElementById("progress-fill").style.width = "100%";
+
+  const total = questions.length;
+  const pct = Math.round((score / total) * 100);
+
+  document.getElementById("result-name").textContent = "أحسنت يا " + studentName + "! 🎊";
+  document.getElementById("score-num").textContent = score;
+  document.getElementById("score-denom").textContent = "من " + total;
+  document.getElementById("percent-text").textContent = pct + "%";
+
+  const circle = document.getElementById("result-circle");
+  const badge = document.getElementById("status-badge");
+  const msg = document.getElementById("result-msg");
+  const emoji = document.getElementById("result-emoji");
+
+  if (pct >= 90) {
+    circle.className = "result-circle result-excellent";
+    badge.className = "status-badge status-excellent";
+    badge.textContent = "🏆 ممتاز";
+    msg.textContent = "سبحان الله! إجابات رائعة! أنت نجم الدرس الأول 🌟";
+    emoji.textContent = "🏆";
+    launchConfetti();
+  } else if (pct >= 70) {
+    circle.className = "result-circle result-good";
+    badge.className = "status-badge status-good";
+    badge.textContent = "🌟 جيد جداً";
+    msg.textContent = "برافو عليك! مجهود جميل يا بطل، تقدر تعمل أحسن 💪";
+    emoji.textContent = "🌟";
+    launchConfetti();
+  } else if (pct >= 50) {
+    circle.className = "result-circle result-ok";
+    badge.className = "status-badge status-ok";
+    badge.textContent = "👍 جيد";
+    msg.textContent = "كويس! ذاكر الدرس تاني وهتلاقي نفسك أحسن بكتير 📖";
+    emoji.textContent = "📖";
+  } else {
+    circle.className = "result-circle result-low";
+    badge.className = "status-badge status-low";
+    badge.textContent = "💪 حاول تاني";
+    msg.textContent = "لا تزعل! راجع الدرس كويس وهترجع تحاول وتحقق نتيجة أحسن 🙏";
+    emoji.textContent = "💪";
+  }
+}
+
+// ===========================
+// SUBMIT RESULT
+// ===========================
+async function submitResult() {
+  const btn = document.getElementById("submit-btn");
+  const statusDiv = document.getElementById("submit-status");
+  btn.disabled = true;
+  btn.textContent = "⏳ جاري الإرسال...";
+  statusDiv.className = "submit-status submit-loading";
+  statusDiv.textContent = "📡 بنسجل نتيجتك الآن...";
+  statusDiv.style.display = "block";
+
+  const payload = {
+    "اسم الطالب": studentName,
+    "الدرس": LESSON_NAME,
+    "النتيجة": score + " من " + questions.length,
+    "_captcha": "false",
+    "_subject": "نتيجة كويز: " + LESSON_NAME + " - الطالب: " + studentName
+  };
+
+  try {
+    const res = await fetch("https://formsubmit.co/ajax/arsanyh33@gmail.com", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.success === "true" || data.success === true) {
+      statusDiv.className = "submit-status submit-ok";
+      statusDiv.textContent = "✅ درجتك تم تسجيلها بنجاح يا بطل! 🏆";
+      btn.textContent = "✅ تم التسجيل!";
+    } else {
+      throw new Error("Response not success");
+    }
+  } catch (err) {
+    statusDiv.className = "submit-status submit-err";
+    statusDiv.textContent = "⚠️ حدث خطأ في الإرسال. حاول تاني لاحقاً.";
+    btn.disabled = false;
+    btn.textContent = "📤 سجّل نتيجتي!";
+  }
+}
+
+// ===========================
+// RESTART
+// ===========================
+function restartQuiz() {
+  currentQ = 0;
+  score = 0;
+  answered = false;
+  document.getElementById("student-name").value = "";
+  document.getElementById("start-btn").disabled = true;
+  document.getElementById("submit-status").style.display = "none";
+  document.getElementById("submit-btn").disabled = false;
+  document.getElementById("submit-btn").textContent = "📤 سجّل نتيجتي!";
+  showScreen("screen-welcome");
+}
+
+// ===========================
+// SCREEN SWITCHER
+// ===========================
+function showScreen(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ===========================
+// STAR BURST EFFECT
+// ===========================
+function fireStar() {
+  const burst = document.getElementById("star-burst");
+  const emojis = ["⭐", "🌟", "✨", "💫", "🎉"];
+  for (let i = 0; i < 6; i++) {
+    const star = document.createElement("div");
+    star.className = "star";
+    star.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    const tx = (Math.random() - 0.5) * 300;
+    const ty = (Math.random() - 0.5) * 300;
+    star.style.setProperty("--tx", tx + "px");
+    star.style.setProperty("--ty", ty + "px");
+    star.style.left = (30 + Math.random() * 40) + "%";
+    star.style.top = (30 + Math.random() * 40) + "%";
+    star.style.animationDelay = (Math.random() * 0.3) + "s";
+    burst.appendChild(star);
+    setTimeout(() => star.remove(), 1500);
+  }
+}
+
+// ===========================
+// CONFETTI
+// ===========================
+function launchConfetti() {
+  const canvas = document.getElementById("confetti-canvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ["#4fc3f7", "#81c784", "#fff176", "#f48fb1", "#ffb74d", "#ce93d8", "#ff8a65"];
+  const pieces = [];
+
+  for (let i = 0; i < 130; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      w: 8 + Math.random() * 10,
+      h: 14 + Math.random() * 10,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      tilt: Math.random() * 20 - 10,
+      tiltAngle: 0,
+      tiltAngleInc: Math.random() * 0.07 + 0.05,
+      speed: 2 + Math.random() * 4,
+      opacity: 1
+    });
+  }
+
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    frame++;
+    pieces.forEach(p => {
+      p.tiltAngle += p.tiltAngleInc;
+      p.y += p.speed;
+      p.tilt = Math.sin(p.tiltAngle) * 15;
+      if (frame > 180) p.opacity -= 0.01;
+      ctx.globalAlpha = Math.max(0, p.opacity);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.ellipse(p.x + p.tilt, p.y, p.w / 2, p.h / 2, (p.tiltAngle * Math.PI) / 180, 0, 2 * Math.PI);
+      ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if (pieces.some(p => p.opacity > 0)) requestAnimationFrame(animate);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  animate();
+}
+</script>
+</body>
+</html>
